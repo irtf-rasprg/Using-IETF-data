@@ -11,7 +11,7 @@ The aim is to collect practical tutorials, reusable code and worked examples for
 - [RFC Index](https://www.rfc-editor.org/rfc-index/): published RFC metadata.
 - [IETF Mail Archive](https://mailarchive.ietf.org/): mailing list discussions.
 - [ietfdata](https://github.com/glasgow-ipl/ietfdata): Python library for programmatic access to IETF data.
-- [SODESTREAM data documentation](https://sodestream.github.io/data-docs/ietf_docs.html): worked examples of accessing and analysing IETF data.
+- [SODESTREAM documentation](https://sodestream.github.io/data-docs/ietf_docs.html):  examples of accessing and analysing IETF data.
 
 For methodological and ethical considerations, see the RASPRG Internet-Draft [Analysing Internet Standards Data](https://datatracker.ietf.org/doc/draft-irtf-rasprg-analysing-ietf-data/) (work in progress).
 
@@ -19,7 +19,7 @@ For methodological and ethical considerations, see the RASPRG Internet-Draft [An
 
 Contributions are welcome through GitHub issues, pull requests or the [RASPRG mailing list](https://mailarchive.ietf.org/arch/browse/rasprg/) (rasprg@irtf.org).
 
-We encourage contributors to make their examples easy to understand, reproduce and build upon by:
+We encourage contributors to make their examples easy to understand, reproduce and build by:
 
 - Explaining what the code does and how to run it.
 - Documenting data sources, dependencies and relevant methodological choices.
