@@ -1,0 +1,13 @@
+# Local data and generated outputs (put redistributable test fixtures in fixtures/)
+**/data/raw/
+**/data/processed/
+**/outputs/
+# Python and notebook artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+# Local secrets
+.env
+.env.*
+!.env.example
