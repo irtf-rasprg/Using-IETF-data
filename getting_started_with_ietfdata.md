@@ -5,6 +5,7 @@ Author(s): Ryo Yanagida (ryo@htonl.net)
 the mail archive. This also has a way to keep a snapshot in `sqlite` format, 
 reducing load on the respective servers.
 
+# Working with DataTracker data
 ## Using `ietfdata` library interactively against a live datatracker
 This is the simplest way of using `ietfdata` library, but only suitable for a
 small set of data.
@@ -81,4 +82,50 @@ draft = dt.document_from_draft("draft-ietf-taps-interface")
 IETF/IRTF groups on DataTracker can be fetched with its acronym:
 ```python
 rasprg = dt.group_from_acronym("rasprg")
+```
+
+
+# Working with IETF MailArchive emails
+[`ietfdata`](https://github.com/glasgow-ipl/ietfdata) python library also comes 
+with MailArchive class to work with IETF MailArchive emails. 
+
+`ietfdata` needs to be installed as above and must be installed to the python 
+environment, whether through pipenv or directly using pip.
+
+## Fetch MailArchive Emails
+To work with MailArchive Emails, the entire MailArchive needs to be fetched. 
+This will be saved in sqlite database. **This will produce 40GB sqlite DB file**
+
+This can be done using below in an environment with ietfdata library installed:
+```bash
+  python3 -m ietfdata.tools.download_ma_ietf archive/ietf-ma.sqlite
+```
+This will create the archive file in `./archive/ietf-ma.sqlite`, which will be 
+needed to instantiate MailArchive object. 
+
+## Using the mail archive data
+Once the mailarchive is downloaded, following can be used to instantiate 
+MailArchive (in this case as `ma`):
+```python
+from ietfdata.mailarchive3 import *
+
+sqlite_file = "archive/ietfdata-ma.sqlite"
+ma = MailArchive(sqlite_file)
+```
+
+### Fetching list of MLs:
+A list of mailing list names can be printed as below:
+```python
+for ml_name in ma.mailing_list_names()
+  print(ml_name)
+```
+
+### Fetching emails in a list:
+Let's imagine we want to fetch all emails from `quic` ML. 
+Once `ma` is instantiated, below will iterate through all emails in `quic` ML
+and prints all the subject lines:
+```python
+ml = ma.mailing_list("quic")
+for envelope in ml.messages():
+  print(f"Subject: {envelope.subject()}")
 ```
